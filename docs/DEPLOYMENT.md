@@ -4,7 +4,7 @@ Everything is built, committed locally and verified. A fresh `git clone` of this
 
 ## 1. Publish the GitHub repository (public, created after 21 Dec)
 
-The `gh` CLI on this machine is logged in as `anumodit740`. From the project folder:
+Log in once with `gh auth login` as `anumodit740`. Then, from the project folder:
 
 ```bash
 cd zippto-night-owl
