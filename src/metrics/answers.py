@@ -45,7 +45,7 @@ QUESTIONS = [
      "Hyderabad (and Gurugram, almost tied) lose ~INR 50 per night order: same fixed cost, half Bengaluru's volume."),
     ("q08_night_repeat_rate", "Night repeat rate: of customers with a night order since launch, % with 2+ night orders",
      "Customers with >=1 cleaned delivered night order since launch; numerator = those with >=2 night orders.",
-     "Night users who try it come back - the habit exists among adopters (but see experiment: fee waiver does not create it)."),
+     "Among customers with at least one night order, many placed another night order. This descriptive repeat rate does not establish a habit or a causal effect of free delivery."),
     ("q09_refund_rate", "Refund rate (refunded GMV as % of GMV), night vs day, since launch",
      "Sum of refund amounts linked to the parent order / sum of parent GMV, split by the PARENT order's night flag.",
      "Night refunds run ~50% higher than day (2.7% vs 1.8% of GMV) - a quality/fulfilment cost at night."),

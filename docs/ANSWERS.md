@@ -246,7 +246,7 @@ ORDER BY night_cm_per_order;
 
 **Method:** Customers with >=1 cleaned delivered night order since launch; numerator = those with >=2 night orders.
 
-**Business interpretation:** Night users who try it come back - the habit exists among adopters (but see experiment: fee waiver does not create it).
+**Business interpretation:** Among customers with at least one night order, many placed another night order. This descriptive repeat rate does not establish a habit or a causal effect of free delivery.
 
 **Query output:**
 

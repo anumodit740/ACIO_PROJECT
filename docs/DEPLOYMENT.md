@@ -4,7 +4,7 @@ The project includes a committed dashboard data bundle and a root `app.py` entry
 
 ## 1. Publish the GitHub repository (public, created after 21 Dec)
 
-The public repository is [anumodit740/zippto-night-owl](https://github.com/anumodit740/zippto-night-owl). Log in with `gh auth login` as `anumodit740` if needed. After the publication checks below, push the existing project history from the project folder:
+The public repository is [anumodit740/ACIO_PROJECT](https://github.com/anumodit740/ACIO_PROJECT). Log in with `gh auth login` as `anumodit740` if needed. After the publication checks below, push the existing project history from the project folder:
 
 ```bash
 cd zippto-night-owl
@@ -24,7 +24,7 @@ The local commit identity is set for this repo only (`git config user.name/user.
 ## 2. Deploy the dashboard on Streamlit Community Cloud (opens without login)
 
 1. Go to https://share.streamlit.io and sign in with GitHub.
-2. Create app → choose `anumodit740/zippto-night-owl`, branch `main`, **main file path `app.py`**. This launcher runs the existing `dashboard/app.py`.
+2. Create app → choose `anumodit740/ACIO_PROJECT`, branch `main`, **main file path `app.py`**. This launcher runs the existing `dashboard/app.py`.
 3. Advanced settings → explicitly select **Python 3.11**, matching `.python-version`.
 4. Leave Secrets empty for offline mode. Optional LLM mode uses `ANTHROPIC_API_KEY` in Streamlit Secrets, and needs separate live validation. The offline assistant uses a fixed query library.
 5. Deploy. The app reads `dashboard/data/` (16 MB, committed) and `requirements.txt` (exact pins).
@@ -36,7 +36,7 @@ If the cloud build fails on a dependency, the likely cause is a wheel for an exa
 ## 3. Public report link (must contain the CFO memo)
 
 Pick one:
-- **GitHub (simplest):** after pushing, the PDF is at `https://github.com/anumodit740/zippto-night-owl/blob/main/reports/Zippto_Night_Owl_Final_Report.pdf`. Open the final file and check its memo length before submission. A public repo makes the link public.
+- **GitHub (simplest):** after pushing, the PDF is at `https://github.com/anumodit740/ACIO_PROJECT/blob/main/reports/Zippto_Night_Owl_Final_Report.pdf`. Open the final file and check its memo length before submission. A public repo makes the link public.
 - **Google Drive:** upload `reports/Zippto_Night_Owl_Final_Report.pdf` → Share → "Anyone with the link: Viewer".
 
 ## 4. "What you built" text for the form (≤ 600 characters)
