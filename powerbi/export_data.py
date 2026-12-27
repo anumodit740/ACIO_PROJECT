@@ -76,7 +76,6 @@ def export(verbose: bool = True, csv: bool = False) -> dict:
     cust = pd.read_parquet(PROCESSED_DIR / "dim_customers.parquet")
     feats = pd.read_parquet(PROCESSED_DIR / "customer_features.parquet")
 
-    # ---------------- FactOrders: delivered rows from the economics table + cancelled rows (no economics)
     econ_cols = ["gmv", "discount", "delivery_fee", "refund_amount", "goods_margin", "net_revenue", "rider_cost",
                  "packaging_cost", "variable_cm", "store_cost_alloc", "cm"]
     d = e[["order_id", "customer_id", "store_id", "city", "order_date", "hour_ist", "experiment_group", "promo_code",
@@ -103,7 +102,6 @@ def export(verbose: bool = True, csv: bool = False) -> dict:
     fo = fo[["order_id", "date_key", "hour", "city_key", "store_id", "customer_id", "group_key", "status",
              "promo_code", "basket_value"] + econ_cols + ["promised_minutes", "delivered_minutes", "on_time"]]
 
-    # ---------------- FactRefunds: attributed to the parent order's date, hour, city, store, arm
     par = e.set_index("order_id")
     fr = rf[["order_id", "parent_order_id", "refund_amount", "refund_ts_ist"]].rename(columns={"order_id": "refund_id"})
     p = par.loc[fr.parent_order_id]
@@ -116,21 +114,18 @@ def export(verbose: bool = True, csv: bool = False) -> dict:
     fr["refund_date"] = pd.to_datetime(fr.refund_ts_ist).dt.date.astype(str)
     fr = fr.drop(columns="refund_ts_ist")
 
-    # ---------------- FactStoreCosts: every night-enabled store x night since launch
     fs = sn[["store_id", "city", "night_date", "n_orders", "store_cost", "unabsorbed_cost"]].copy()
     fs["date_key"] = _date_key(fs.night_date)
     fs["city_key"] = fs.city.map(CKEY)
     fs["allocated_cost"] = fs.store_cost - fs.unabsorbed_cost
     fs = fs[["store_id", "date_key", "city_key", "n_orders", "store_cost", "allocated_cost", "unabsorbed_cost"]]
 
-    # ---------------- FactExperiment: one row per ASSIGNED user (zero-order users included)
     fe = u[["customer_id", "experiment_group", "city", "signup_cohort", "pre_active", "night_orders", "day_orders",
             "total_orders", "night_converted", "night_repeat", "night_gmv", "night_net_revenue", "night_variable_cm",
             "total_variable_cm", "night_active_w13_16"]].copy()
     fe["group_key"] = fe.pop("experiment_group").map(GKEY)
     fe["city_key"] = fe.pop("city").map(CKEY)
 
-    # ---------------- FactExperimentWeekly: week x group (assigned users constant)
     panel = pd.read_parquet(PROCESSED_DIR / "experiment_weekly_panel.parquet")
     wk = panel.groupby(["week_num", "experiment_group"]).agg(night_orders=("night_orders", "sum")).reset_index()
     wk["assigned_users"] = wk.experiment_group.map(u.experiment_group.value_counts())
@@ -138,7 +133,6 @@ def export(verbose: bool = True, csv: bool = False) -> dict:
     wl = pd.read_csv(TABLES_DIR / "experiment_weekly.csv")
     wk = wk.merge(wl[["week_num", "rel_lift_pct", "rel_lift_ci_low", "rel_lift_ci_high", "p_value"]], on="week_num")
 
-    # ---------------- forecasts (labelled FORECAST) + actual history
     fd = pd.read_csv(TABLES_DIR / "forecast_28d.csv", parse_dates=["date"])
     hist = pd.read_csv(TABLES_DIR / "forecast_history.csv", parse_dates=["date"])
     fd["kind"] = "Forecast"
@@ -152,7 +146,6 @@ def export(verbose: bool = True, csv: bool = False) -> dict:
     fh["date_key"] = _date_key(fh.date)
     fh = fh.drop(columns="date")
 
-    # ---------------- dimensions
     dc = pd.DataFrame({"city_key": list(CKEY.values()), "city": list(CKEY.keys())})
     ds = stores.copy()
     ds["night_enabled"] = ds.night_enabled.astype(str).str.lower().eq("true")
@@ -160,7 +153,6 @@ def export(verbose: bool = True, csv: bool = False) -> dict:
     dcu = dcu.merge(u[["customer_id", "signup_cohort"]], on="customer_id", how="left")
     dcu["segment"] = dcu.segment.fillna("Inactive since launch")
 
-    # ---------------- lookups (validated analysis outputs)
     rec = pd.read_csv(TABLES_DIR / "city_recommendations.csv")
     rec["city_key"] = rec.city.map(CKEY)
     sbe = pd.read_csv(TABLES_DIR / "intel_store_breakeven.csv")

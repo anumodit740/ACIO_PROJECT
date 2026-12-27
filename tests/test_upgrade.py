@@ -17,7 +17,6 @@ def _csv(name):
     return pd.read_csv(T / name)
 
 
-# ----------------------------------------------------------------------------- intelligence engine
 def test_store_breakeven_reconciles_to_q06(answers):
     sbe = _csv("intel_store_breakeven.csv")
     assert len(sbe) == 16
@@ -41,7 +40,6 @@ def test_city_hour_grid_complete():
     assert ch.groupby("city").hour_ist.apply(set).apply(lambda h: h == set(range(24)) - {4, 5}).all()
 
 
-# ----------------------------------------------------------------------------- recommendations and presets
 def test_recommendations_valid():
     r = _csv("city_recommendations.csv")
     assert set(r.category) <= {"Expand", "Optimize", "Maintain", "Restrict"}
@@ -91,7 +89,6 @@ def test_retention_break_even_gives_zero_cm(base):
     assert abs(cm) < 1.0
 
 
-# ----------------------------------------------------------------------------- advanced experiment
 def test_hte_holm_and_labels():
     h = _csv("experiment_hte.csv")
     assert {"city", "tenure_cohort"} <= set(h.dimension)
@@ -112,7 +109,6 @@ def test_experiment_integrity():
     assert adv  # written and parseable
 
 
-# ----------------------------------------------------------------------------- customers
 def test_segments_validated_on_holdout():
     s = json.loads((T / "cust_summary.json").read_text())
     v = _csv("cust_segment_validation.csv")
@@ -124,7 +120,6 @@ def test_segments_validated_on_holdout():
     assert s["best_silhouette"] < 0.5   # weak cluster structure -> rules, not clusters
 
 
-# ----------------------------------------------------------------------------- forecasting
 def test_forecast_no_leakage_and_labelled():
     f = _csv("forecast_28d.csv")
     h = _csv("forecast_history.csv")
@@ -153,7 +148,6 @@ def test_hourly_forecast_coherent_with_daily():
     assert set(hf.hour) == {0, 1, 2, 3}
 
 
-# ----------------------------------------------------------------------------- validation framework
 def test_validation_framework_catches_corruption():
     _need(P / "orders_clean.parquet")
     from src.validation.checks import _load, evaluate
@@ -171,7 +165,6 @@ def test_validation_framework_catches_corruption():
     assert res["is_night == IST hour < 4"] is False
 
 
-# ----------------------------------------------------------------------------- Power BI
 def test_powerbi_measures_match_sql_and_python():
     _need(ROOT / "powerbi" / "data" / "FactOrders.parquet")
     _need(ROOT / "data" / "processed" / "order_economics.parquet")   # independent re-computation needs the cleaned data

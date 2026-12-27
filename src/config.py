@@ -20,7 +20,6 @@ DQ_DIR = REPORTS_DIR / "data_quality"
 SQL_DIR = ROOT / "sql"
 DB_PATH = PROCESSED_DIR / "zippto.duckdb"
 
-# ---------------------------------------------------------------- definitions
 # Official definitions from questions.md
 IST_OFFSET = pd.Timedelta(hours=5, minutes=30)
 NIGHT_START_HOUR = 0          # inclusive, IST
@@ -57,7 +56,6 @@ def hour_band(hour: int) -> str:
     raise ValueError(hour)
 
 
-# ---------------------------------------------------------------- cost sheet
 def _cost_file(name: str) -> Path:
     """Raw copy if present; otherwise the identical copy shipped in the dashboard bundle (raw data is not committed)."""
     p = RAW_DIR / name

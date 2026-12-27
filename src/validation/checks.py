@@ -39,7 +39,6 @@ def _eq(a, b, tol=1e-6):
 
 
 CHECKS = [
-    # ---------------------------------------------------------------- orders_clean
     Check("order_id is unique", "orders_clean", "error", lambda d: (d["orders"].order_id.is_unique, "unique", "unique")),
     Check("status in {DELIVERED, CANCELLED}", "orders_clean", "error",
           lambda d: (set(d["orders"].status) <= {"DELIVERED", "CANCELLED"}, sorted(set(d["orders"].status)), "subset")),
@@ -64,7 +63,6 @@ CHECKS = [
     Check("delivered rows have delivered_minutes", "orders_clean", "error",
           lambda d: (int(d["orders"][d["orders"].status == "DELIVERED"].delivered_minutes.isna().sum()) == 0,
                      int(d["orders"][d["orders"].status == "DELIVERED"].delivered_minutes.isna().sum()), 0)),
-    # ---------------------------------------------------------------- refunds
     Check("every refund has a delivered parent", "refunds_clean", "error",
           lambda d: (bool(d["refunds"].parent_order_id.isin(d["orders"][d["orders"].status == "DELIVERED"].order_id).all()),
                      "all", "all")),
@@ -72,7 +70,6 @@ CHECKS = [
           lambda d: (bool(((d["refunds"].refund_amount > 0) &
                            (d["refunds"].refund_amount.values <= d["orders"].set_index("order_id").loc[
                                d["refunds"].parent_order_id, "gmv"].values + 1e-9)).all()), "all", "all")),
-    # ---------------------------------------------------------------- economics
     Check("delivered orders = Q1 answer", "order_economics", "error",
           lambda d: (len(d["econ"]) == d["answers"]["q01_delivered_orders"], len(d["econ"]), d["answers"]["q01_delivered_orders"])),
     Check("net revenue = 22% x (GMV - discount) + fee", "order_economics", "error",
@@ -86,7 +83,6 @@ CHECKS = [
     Check("day orders carry no store cost", "order_economics", "error",
           lambda d: (float(d["econ"].loc[~d["econ"].is_night, "store_cost_alloc"].abs().sum()) == 0.0,
                      float(d["econ"].loc[~d["econ"].is_night, "store_cost_alloc"].abs().sum()), 0.0)),
-    # ---------------------------------------------------------------- store nights
     Check("store-night grid = 16 stores x 56 nights", "store_nights", "error",
           lambda d: (len(d["sn"]) == 896 and not d["sn"].duplicated(["store_id", "night_date"]).any(), len(d["sn"]), 896)),
     Check("zero-order store-nights carry unabsorbed cost", "store_nights", "error",
@@ -94,14 +90,12 @@ CHECKS = [
                      int((d["sn"].n_orders == 0).sum()), "each = 2,300")),
     Check("store-nights with < 10 orders (thin nights)", "store_nights", "warn",
           lambda d: (int((d["sn"].n_orders < 10).sum()) == 0, int((d["sn"].n_orders < 10).sum()), 0)),
-    # ---------------------------------------------------------------- experiment
     Check("42,000 assigned users, unique, 2 groups", "experiment_users", "error",
           lambda d: (len(d["users"]) == 42000 and d["users"].customer_id.is_unique and
                      set(d["users"].experiment_group) == {"control", "free_delivery"}, len(d["users"]), 42000)),
     Check("experiment night orders = night orders since launch", "experiment_users", "error",
           lambda d: (int(d["users"].night_orders.sum()) == int((d["econ"].is_night & d["econ"].is_post_launch).sum()),
                      int(d["users"].night_orders.sum()), int((d["econ"].is_night & d["econ"].is_post_launch).sum()))),
-    # ---------------------------------------------------------------- cross-layer consistency
     Check("SQL vs pandas: all answer checks match", "reconciliation", "error",
           lambda d: (bool(d["rec"]["match"].all()), int(d["rec"]["match"].sum()), len(d["rec"]))),
     Check("dashboard bundle rows = economics rows", "dashboard_bundle", "error",

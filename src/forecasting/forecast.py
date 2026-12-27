@@ -40,7 +40,6 @@ H = 28
 ORIGINS = [28, 35, 42, 49]
 
 
-# ------------------------------------------------------------------ models
 def f_naive(y, h):
     return np.repeat(y[-1], h)
 
@@ -122,7 +121,6 @@ MODELS = {"naive": f_naive, "seasonal_naive": f_seasonal_naive, "moving_avg_7": 
 BASELINE = "seasonal_naive"
 
 
-# ------------------------------------------------------------------ backtest
 def backtest(y: np.ndarray, model) -> pd.DataFrame:
     rows = []
     for o in ORIGINS:

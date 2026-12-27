@@ -33,7 +33,6 @@ TOL = 0.01          # INR / count tolerance for totals (answers.json is rounded 
 TOL_PCT = 1e-6      # tolerance for ratios
 
 
-# ------------------------------------------------------------------ model
 def load_model(data_dir: Path = DATA) -> dict[str, pd.DataFrame]:
     t = {p.stem: pd.read_parquet(p) for p in data_dir.glob("*.parquet")}
     for k in t:   # pandas 3 'str' dtype -> object, for duckdb 1.1
@@ -190,7 +189,6 @@ class Measures:
         return total
 
 
-# ------------------------------------------------------------------ checks
 class Report:
     def __init__(self):
         self.rows: list[dict] = []

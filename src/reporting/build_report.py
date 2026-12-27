@@ -27,7 +27,6 @@ from reportlab.platypus import (CondPageBreak, Image, KeepTogether, PageBreak, P
 
 from src.config import DQ_DIR, FIGURES_DIR, REPORTS_DIR, ROOT, SQL_DIR, TABLES_DIR
 
-# ---------------------------------------------------------------- fonts & styles
 _FD = Path(matplotlib.__file__).parent / "mpl-data" / "fonts" / "ttf"
 pdfmetrics.registerFont(TTFont("DV", str(_FD / "DejaVuSans.ttf")))
 pdfmetrics.registerFont(TTFont("DVB", str(_FD / "DejaVuSans-Bold.ttf")))
@@ -197,7 +196,6 @@ def _page(canvas, doc):
     canvas.restoreState()
 
 
-# ---------------------------------------------------------------- sections
 def cover():
     night, day = E["overall"]["Night"], E["overall"]["Day"]
     s = [Spacer(1, 40 * mm), P("Zippto Night Owl", "cover1"),

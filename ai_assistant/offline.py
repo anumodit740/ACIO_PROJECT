@@ -38,7 +38,6 @@ def _pct(x):
     return f"{(round(float(x), 1) or 0.0):.1f}%"   # no '-0.0%'
 
 
-# ----------------------------------------------------------------------------- explanations
 def _e_why(df):
     t = df.set_index("period")
     n, d = t.loc["Night"], t.loc["Day"]
@@ -196,7 +195,6 @@ def _e_segments(df):
             ". Not validated, so do not act on them yet: " + (", ".join(r.segment for r in nv.itertuples()) or "none") + ".")
 
 
-# ----------------------------------------------------------------------------- intents (order matters: first match wins)
 INTENTS = [
     Intent("why_night_unprofitable",
            [r"why.*(night).*(unprofitable|lose|losing|loss|negative|not profitable|money)", r"why.*(lose|losing) money",

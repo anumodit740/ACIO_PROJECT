@@ -57,7 +57,6 @@ class Audit:
         return pd.DataFrame(self.rows)
 
 
-# ----------------------------------------------------------------------------
 def parse_timestamps(df: pd.DataFrame, audit: Audit) -> pd.DataFrame:
     s = df["created_at"]
     is_utc = s.str.match(UTC_RE)
@@ -186,7 +185,6 @@ def remove_tests(df: pd.DataFrame, audit: Audit):
     return df[~any_test].copy(), removed
 
 
-# ----------------------------------------------------------------------------
 def run(verbose: bool = True) -> dict:
     audit = Audit()
     write_manifest()

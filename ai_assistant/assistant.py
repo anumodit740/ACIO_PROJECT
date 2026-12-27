@@ -82,7 +82,6 @@ class Answer:
     options: list = field(default_factory=list)
 
 
-# ----------------------------------------------------------------------------- LLM client
 try:  # local development: read ANTHROPIC_API_KEY from a git-ignored .env (Streamlit Cloud uses Secrets instead)
     from pathlib import Path as _P
 
@@ -124,7 +123,6 @@ def _call_claude(system: str, user: str, schema: dict) -> dict:
     return json.loads(text)
 
 
-# ----------------------------------------------------------------------------- helpers
 _NUM = re.compile(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?")
 
 

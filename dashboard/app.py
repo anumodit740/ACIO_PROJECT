@@ -21,7 +21,6 @@ from src.metrics.core import Filters, apply_filters, kpis, pnl_by  # noqa: E402
 
 DATA = ROOT / "dashboard" / "data"
 
-# ----------------------------------------------------------------------------- design tokens
 S = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 CITY_COLOR = {"Bengaluru": S[0], "Mumbai": S[1], "Gurugram": S[2], "Hyderabad": S[3]}
 PERIOD_COLOR = {"Night": S[0], "Day": S[1]}
@@ -31,7 +30,7 @@ NEG, POS, MID = "#dc3c3d", "#257de0", "#efefef"
 DIVERGING = [[0, "#b8292a"], [0.25, "#ec8a8a"], [0.5, MID], [0.75, "#84b9f3"], [1, "#1757ac"]]
 CITIES = ["Bengaluru", "Mumbai", "Gurugram", "Hyderabad"]
 
-st.set_page_config(page_title="Zippto Night Owl", page_icon="🦉", layout="wide")
+st.set_page_config(page_title="Zippto Night Owl", page_icon="", layout="wide")
 st.markdown("""
 <style>
   .block-container {padding-top: 1.4rem; padding-bottom: 2rem; max-width: 1500px;}
@@ -52,7 +51,6 @@ st.markdown("""
 </style>""", unsafe_allow_html=True)
 
 
-# ----------------------------------------------------------------------------- data
 @st.cache_data(show_spinner="Loading validated data ...")
 def load():
     o = pd.read_parquet(DATA / "orders.parquet")
@@ -154,7 +152,6 @@ def download(df, name, label="Download CSV"):
     st.download_button(label, df.to_csv(index=False).encode("utf-8"), file_name=name, mime="text/csv", key=f"dl_{name}")
 
 
-# ----------------------------------------------------------------------------- sidebar
 PAGES = ["CFO Control Tower", "Executive Overview", "Night vs Day", "City Profitability", "Profitability Intelligence",
          "Hourly Unit Economics", "Customer Behaviour & Retention", "Customer Intelligence", "Delivery Performance",
          "Experiment Analysis", "What-if Simulator", "Demand Forecast", "Data Quality", "Metric Definitions",
@@ -163,7 +160,7 @@ PAGES = ["CFO Control Tower", "Executive Overview", "Night vs Day", "City Profit
 UNFILTERED = ("CFO Control Tower", "Profitability Intelligence", "Customer Intelligence", "Experiment Analysis",
               "What-if Simulator", "Demand Forecast", "Data Quality", "Metric Definitions", "Ask the Data (AI)")
 with st.sidebar:
-    st.markdown("### 🦉 Zippto Night Owl")
+    st.markdown("###  Zippto Night Owl")
     st.caption("Are late-night orders making or losing money?")
     _qp = st.query_params.get("page")
     _norm = lambda t: t.lower().replace("-", " ").replace("&", "").strip()
@@ -214,7 +211,6 @@ def active_filters():
     return " · ".join(parts)
 
 
-# ============================================================================= pages
 def _render_page():
     if page == "CFO Control Tower":
         st.title("CFO Control Tower")
@@ -674,8 +670,8 @@ def _render_page():
         kpi_card(c[3], "Best k-means silhouette", f"{cs['best_silhouette']:.2f}", "weak structure → rules, not clusters")
         st.markdown("")
         m = sg.merge(sv[["segment", "validated"]], on="segment", how="left")
-        m["status"] = np.where(m.validated.astype(str) == "True", "✔ validated", np.where(m.validated.astype(str) == "False",
-                                                                                          "✖ not validated", "reference group"))
+        m["status"] = np.where(m.validated.astype(str) == "True", " validated", np.where(m.validated.astype(str) == "False",
+                                                                                          " not validated", "reference group"))
         st.dataframe(m[["segment", "status", "customers", "share_of_customers", "share_of_cm", "avg_orders", "avg_night_orders",
                         "avg_discount_share", "avg_cm", "recommended_action"]].round(3), hide_index=True, width="stretch")
         st.plotly_chart(bar(m.sort_values("share_of_cm"), "segment", "share_of_cm", title="Share of total CM by segment", orient="h",

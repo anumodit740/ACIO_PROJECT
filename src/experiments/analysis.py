@@ -34,7 +34,6 @@ RNG = np.random.default_rng(20260928)
 T, CTRL = "free_delivery", "control"
 
 
-# --------------------------------------------------------------------------- data
 def build_user_frame() -> tuple[pd.DataFrame, pd.DataFrame]:
     econ = pd.read_parquet(PROCESSED_DIR / "order_economics.parquet")
     allo = pd.read_parquet(PROCESSED_DIR / "orders_clean.parquet")
@@ -88,7 +87,6 @@ def build_user_frame() -> tuple[pd.DataFrame, pd.DataFrame]:
     return u, panel
 
 
-# --------------------------------------------------------------------------- stats
 def compare_means(x_t: np.ndarray, x_c: np.ndarray, name: str) -> dict:
     x_t, x_c = np.asarray(x_t, float), np.asarray(x_c, float)
     mt, mc = x_t.mean(), x_c.mean()
@@ -151,7 +149,6 @@ def bootstrap_lift(x_t, x_c, n_boot=2000):
     return 100 * np.percentile(lifts, [2.5, 97.5])
 
 
-# --------------------------------------------------------------------------- readout
 def run(verbose: bool = True) -> dict:
     u, panel = build_user_frame()
     t, c = u[u.experiment_group == T], u[u.experiment_group == CTRL]
